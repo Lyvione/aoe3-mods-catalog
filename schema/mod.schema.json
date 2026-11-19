@@ -231,6 +231,10 @@
           "type": "boolean",
           "description": "Optional, default false. Remove the base game's compiled 'data\\<name>.xml.XMB' where this mod ships its own '<name>.xml' and no compiled twin. Age of Empires III reads the compiled file in preference to the loose .xml, and an IsolatedFolder install is a CLONE of the player's own game — so without this a mod that ships modded .xml files installs with the PLAYER's compiled tables on top of them, in their language and with the base game's data. Set it only if your mod is distributed as a COMPLETE game folder that carries no compiled tables of its own (a canonical install then has none either, so removal converges on it). Leave it false if your mod installs OVER the player's AoE3, where every canonical peer keeps those files and removing them would cause LAN version mismatches. Only meaningful with type IsolatedFolder."
         },
+        "noTreatyRules": {
+          "type": "boolean",
+          "description": "Optional, default false. True when the mod's treaty Game Rules do not work: the launcher's create-room dialog then offers only Standard, Classic and King of the Hill."
+        },
         "privateSetupPath": {
           "type": "boolean",
           "description": "When true, the mod ships the STOCK 'age3y.exe' (no UHC patch) and is a clone-into-its-own-folder total conversion, so the engine would resolve its content through the BASE GAME's registry key and load VANILLA instead of the mod. At install time the launcher rewrites that key's name inside this install's own copy of the executable and creates a key of its own pointing here, so the mod and vanilla each read their own and both stay playable. Needs one administrator prompt (the key lives in HKLM). Needed by any non-UHC mod installed as 'IsolatedFolder' — both replacement total conversions (Struggle of Indonesia) and mods whose files merely sit alongside the base ones (Napoleonic Era), because what matters is that the exe reads the registry key rather than its own folder, not whether it overwrites anything. UHC mods (WoL / Improvement Mod / ESOC) do NOT need it: their exe reads the working directory. Ignored, with a warning in the log, on any install type other than 'IsolatedFolder'. Mutually exclusive with 'setupPathRedirect'. Note the key must fit in 72 characters, which caps the mod's displayName at 33. Default false."
@@ -298,6 +302,12 @@
                 "type": "string",
                 "pattern": "^[a-fA-F0-9]{64}$"
               }
+            },
+            "payloadVersion": {
+              "type": "string",
+              "maxLength": 32,
+              "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]*$",
+              "description": "Optional. The mod version the payload in payloadZipUrls lays down (e.g. 1.2.0e). Recorded in the install manifest so the launcher knows which UpdateInfo.xml patches the snapshot already contains. Change it together with payloadZipUrls."
             }
           }
         },
