@@ -43,7 +43,8 @@
   "update": {
     "mechanism": "GitHubReleases",
     "github": {
-      "followLatest": true
+      "followLatest": true,
+      "deltaPatches": true
     }
   }
 }
